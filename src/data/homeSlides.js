@@ -1,7 +1,12 @@
-// Slides from the Revolution Slider markup in index.php, in the original order.
-// Caption text is copied verbatim from the PHP (typos included) so that the
-// indexed page content does not change.
+// The anniversary opener leads the project slides from the original homepage.
 export const homeSlides = [
+  {
+    image: '/assets/img/slider/sseb-45-year-slider.webp',
+    alt: 'SSEB 45th business anniversary, established 1981',
+    heading: 'Sree Saravana Engineering Bhavani',
+    caption: '45 Years in Business',
+    subCaption: 'Serving India since 1981',
+  },
   {
     image: '/assets/img/slider/sseb_slider.jpg',
     alt: 'Bhavani Barrage-I hydro electric project',

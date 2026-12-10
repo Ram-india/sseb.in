@@ -30,6 +30,7 @@ export const navigation = [
     children: [
       { label: 'List of Completed Projects', to: '/projects/completed-projects-list', icon: 'list' },
       { label: 'Completed Projects', to: '/projects/completed-projects', icon: 'check' },
+      { label: 'Interactive Project Map', to: '/projects/project-map', icon: 'map' },
       { label: 'On going Projects', to: '/projects/on-going-projects', icon: 'pulse' },
     ],
   },

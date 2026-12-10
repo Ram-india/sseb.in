@@ -131,6 +131,14 @@ export default function HeroSlider() {
   const arrowClass =
     'absolute top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-white/10 p-3 text-white opacity-70 backdrop-blur-sm transition hover:border-accent hover:bg-accent hover:opacity-100 focus-visible:opacity-100 md:flex'
 
+  const trackPointer = (event) => {
+    const section = sectionRef.current
+    if (!section) return
+    const bounds = section.getBoundingClientRect()
+    section.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`)
+    section.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`)
+  }
+
   return (
     <section
       ref={sectionRef}
@@ -144,6 +152,7 @@ export default function HeroSlider() {
       onBlurCapture={() => setKeyboardFocus(false)}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
+      onPointerMove={trackPointer}
       className="hero-fullscreen on-dark group relative w-full select-none overflow-hidden bg-deep"
     >
       {homeSlides.map((slide, slideIndex) => {
@@ -171,8 +180,6 @@ export default function HeroSlider() {
               />
             )}
 
-            {/* Neutral scrim from the left keeps the caption legible without
-                tinting the photography; navy only at the foot, under the controls. */}
             <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/22 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-t from-deep/65 via-transparent to-transparent" />
           </div>

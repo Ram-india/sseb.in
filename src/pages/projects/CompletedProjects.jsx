@@ -38,6 +38,11 @@ export default function CompletedProjects() {
         boards, corporations and departments across Tamil Nadu, Kerala and Karnataka.
       </p>
 
+      <Link to="/projects/project-map" className="btn-outline mt-6 inline-flex">
+        Explore the interactive project map
+        <ArrowRightIcon className="h-4 w-4" />
+      </Link>
+
       {/* category filter */}
       <div className="mt-8 flex flex-wrap gap-2">
         {projectCategories.map((option) => (

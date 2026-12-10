@@ -6,6 +6,7 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 import useParallax from '../hooks/useParallax'
 import useReducedMotion from '../hooks/useReducedMotion'
 import { ChevronRightIcon } from './Icons'
+import AnniversaryBadge from './AnniversaryBadge'
 
 /**
  * The interior-page frame: breadcrumb, page title, then content beside the
@@ -24,7 +25,7 @@ function SectionNav({ section }) {
   if (!branch?.children) return null
 
   return (
-    <nav aria-label={`${section} pages`} className="lg:sticky lg:top-[calc(var(--header-height,110px)+2rem)]">
+    <nav aria-label={`${section} pages`}>
       <h2 className="font-heading text-[13px] font-bold uppercase tracking-[0.16em] text-muted">
         {section}
       </h2>
@@ -172,17 +173,22 @@ export default function PageShell({
 
       <ReadingProgress />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+      <div className={`mx-auto px-4 py-14 sm:px-6 lg:py-20 ${wide ? 'max-w-screen-2xl' : 'max-w-7xl'}`}>
         <div className={`grid gap-12 ${wide ? '' : 'lg:grid-cols-12 lg:gap-10 xl:gap-14'}`}>
           {/* Deliberately NOT wrapped in a scroll reveal. This is the page's
               actual content — if the observer never fires (or a crawler does
               not run one) an opacity-0 article means a blank page. Reveals are
               for decoration; body copy renders unconditionally. */}
-          <article className={`prose-corporate ${wide ? '' : 'lg:col-span-9'}`}>{children}</article>
+          <article className={`prose-corporate min-w-0 ${wide ? '' : 'lg:col-span-9'}`}>{children}</article>
 
           {!wide && (
             <aside className="lg:col-span-3">
-              <SectionNav section={section} />
+              <div className="lg:sticky lg:top-[calc(var(--header-height,110px)+2rem)]">
+                <SectionNav section={section} />
+                <div className="mt-8 flex justify-center border-t border-line pt-6">
+                  <AnniversaryBadge />
+                </div>
+              </div>
             </aside>
           )}
         </div>

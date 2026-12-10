@@ -1,0 +1,286 @@
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .profile-wrapper,
+  .profile-document {
+    display: block !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .no-print,
+  .profile-action-bar {
+    display: none !important;
+  }
+
+  .a4-page {
+    position: relative !important;
+    display: flex !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
+    padding: 12mm 15mm 9mm !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    background: #fff !important;
+  }
+
+  .a4-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .a4-page--cover {
+    padding: 0 !important;
+    background: #0c1b2a !important;
+  }
+
+  .a4-page__content {
+    min-height: 0 !important;
+    margin-bottom: 7mm !important;
+    overflow: hidden !important;
+    font-size: 12px !important;
+  }
+
+  #root .a4-page:not(.a4-page--cover) *:not(svg):not(path):not(img) {
+    font-size: 13px !important;
+  }
+
+  .profile-page-header {
+    margin-bottom: 12px !important;
+  }
+
+  .profile-company__intro {
+    gap: 8px !important;
+  }
+
+  .profile-company__anniversary .anniversary-mark {
+    width: 48px !important;
+    height: 46px !important;
+  }
+
+  .profile-company__photo {
+    height: 70px !important;
+    margin: 4px 0 !important;
+  }
+
+  .profile-company__copy {
+    column-gap: 12px !important;
+    column-fill: balance !important;
+    margin: 4px 0 !important;
+    line-height: 1.25 !important;
+  }
+
+  .profile-company__copy p {
+    margin-bottom: 3px !important;
+    break-inside: auto !important;
+  }
+
+  .profile-company__capabilities {
+    gap: 8px !important;
+  }
+
+  .profile-company__capabilities ul {
+    gap: 3px !important;
+    margin-top: 4px !important;
+  }
+
+  .profile-company__delivery ol {
+    gap: 1px !important;
+    margin-top: 4px !important;
+  }
+
+  .profile-company__delivery li {
+    padding: 2px 0 !important;
+  }
+
+  .profile-company .profile-source-note {
+    margin-top: 4px !important;
+    line-height: 1.25 !important;
+  }
+
+  .profile-quality__policy,
+  .profile-quality__safety {
+    padding: 10px !important;
+  }
+
+  .profile-quality__objectives {
+    margin: 6px 0 !important;
+  }
+
+  .profile-quality__objectives li,
+  .profile-quality__safety li {
+    line-height: 1.25 !important;
+  }
+
+  .profile-quality__safety > p:not(.profile-eyebrow) {
+    margin-top: 3px !important;
+    line-height: 1.25 !important;
+  }
+
+  .profile-quality__safety ul {
+    padding-top: 5px !important;
+  }
+
+  .profile-quality__certificate {
+    gap: 6px !important;
+    margin: 4px 0 !important;
+    line-height: 1.25 !important;
+  }
+
+  .profile-quality__certificate img {
+    height: 40px !important;
+  }
+
+  .profile-quality__policy + .profile-source-note,
+  .profile-approval-callout {
+    margin-top: 4px !important;
+  }
+
+  .profile-approval-callout {
+    padding: 6px 8px !important;
+  }
+
+  .profile-page-footer {
+    position: absolute !important;
+    right: 15mm !important;
+    bottom: 7mm !important;
+    left: 15mm !important;
+  }
+
+  .profile-cover {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .profile-cover__continue,
+  .profile-project-card__toggle,
+  .profile-project-card__link {
+    display: none !important;
+  }
+
+  .profile-project-card__details {
+    display: block !important;
+    max-height: none !important;
+    opacity: 1 !important;
+  }
+
+  .profile-page-menu {
+    display: none !important;
+  }
+
+  .profile-contents__list {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: repeat(9, minmax(0, 1fr)) !important;
+  }
+
+  .profile-contents__item {
+    padding: 8px 2px !important;
+  }
+
+  .profile-project-browser {
+    display: none !important;
+  }
+
+  .profile-project-directory-grid--interactive {
+    display: none !important;
+  }
+
+  .profile-project-directory-grid--print {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 6px !important;
+  }
+
+  .profile-project-directory-grid--print .profile-project-directory table {
+    table-layout: fixed !important;
+  }
+
+  .profile-project-directory-grid--print .profile-project-directory th,
+  .profile-project-directory-grid--print .profile-project-directory td {
+    padding: 2px 6px !important;
+    line-height: 1.25 !important;
+  }
+
+  .profile-project-directory-grid--print .profile-project-directory th:first-child,
+  .profile-project-directory-grid--print .profile-project-directory td:last-child {
+    text-align: center !important;
+  }
+
+  .profile-project-directory-grid--print .profile-project-directory th:first-child {
+    width: 30px !important;
+  }
+
+  .profile-project-directory-grid--print .profile-project-directory th:last-child,
+  .profile-project-directory-grid--print .profile-project-directory td:last-child {
+    width: 42px !important;
+  }
+
+  .profile-map-page__interactive {
+    display: block !important;
+  }
+
+  .profile-map-page,
+  .profile-map-page__interactive,
+  .profile-map-page__layout,
+  .profile-map-page__map {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .profile-map-page__map > div:first-child {
+    height: 215mm !important;
+    border-radius: 0 !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  img,
+  figure,
+  .profile-project-card,
+  .profile-service-card,
+  .profile-industry-card,
+  .profile-strength-card,
+  .profile-discipline-grid article {
+    break-inside: avoid !important;
+  }
+}

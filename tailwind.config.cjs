@@ -48,11 +48,16 @@ module.exports = {
           to: { opacity: '1', transform: 'none' },
         },
         heroProgress: { from: { transform: 'scaleX(0)' }, to: { transform: 'scaleX(1)' } },
+        anniversaryGlow: {
+          '0%, 100%': { filter: 'drop-shadow(0 0 0 rgb(226 175 56 / 0))' },
+          '50%': { filter: 'drop-shadow(0 0 7px rgb(226 175 56 / 0.6))' },
+        },
       },
       animation: {
         heroZoom: 'heroZoom 9s ease-out forwards',
         heroRise: 'heroRise 700ms cubic-bezier(0.22, 1, 0.36, 1) both',
         heroProgress: 'heroProgress linear forwards',
+        anniversaryGlow: 'anniversaryGlow 3.2s ease-in-out infinite',
       },
     },
   },

@@ -6,6 +6,7 @@ import StackedCards from '../components/StackedCards'
 import Reveal from '../components/Reveal'
 import ScrollDrift from '../components/ScrollDrift'
 import CountUp from '../components/CountUp'
+import AnniversaryBadge from '../components/AnniversaryBadge'
 import useParallax from '../hooks/useParallax'
 import {
   ArrowRightIcon,
@@ -62,6 +63,17 @@ export default function Home() {
           upward shadow gives the leading edge some lift. No overflow-hidden
           here: it would break the sticky sections nested inside. */}
       <div className="relative z-10 bg-page shadow-[0_-28px_60px_-28px_rgb(var(--c-shadow)/0.45)]">
+        <section
+          aria-label="45 years of business excellence"
+          className="border-b border-line bg-surface"
+        >
+          <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-4 py-4 sm:px-6">
+            <AnniversaryBadge compact className="!h-16 !w-16" />
+            <p className="font-heading text-lg font-bold text-ink sm:text-xl">
+              45 Years of Business Excellence
+            </p>
+          </div>
+        </section>
 
         {/* credentials */}
         <section

@@ -21,6 +21,7 @@ const offices = [
     label: 'Registered office',
     lines: ['367A, Mettur Main Road,', 'Bhavani 638 301, Erode Dist. TN.'],
     query: '367A, Mettur Main Road, Bhavani 638301, Erode District, Tamil Nadu, India',
+    mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5514.09215989562!2d77.6916033!3d11.460402499999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba94264381df12f%3A0xffae45912617d207!2sSree%20Saravana%20Engineering%20Bhavani%20Private%20Limited!5e1!3m2!1sen!2sin!4v1796816025482!5m2!1sen!2sin',
   },
   {
     id: 'factory',
@@ -28,15 +29,14 @@ const offices = [
     lines: ['J-3(s), SIPCOT Industrial Growth Centre,', 'Perundurai 638 052, Erode Dist. TN.'],
     query:
       'J-3(s), SIPCOT Industrial Growth Centre, Perundurai 638052, Erode District, Tamil Nadu, India',
+    mapUrl: 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1421.4181943159572!2d77.55339831352681!3d11.255471073013302!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba90d443d3c034b%3A0x95c64535e23c8565!2sSree%20Saravana%20Engineering%20bhavani%20Pvt%20ltd!5e1!3m2!1sen!2sus!4v1796816181742!5m2!1sen!2sus',
   },
 ]
 
 // Google's keyless embed endpoint — no API key or billing account needed.
-const embedUrl = (query) =>
-  `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=15&output=embed`
-
-const directionsUrl = (query) =>
-  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`
+const directionsUrl =
+  `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(offices[0].query)}` +
+  `&destination=${encodeURIComponent(offices[1].query)}`
 
 const inputClass =
   'w-full rounded-xl border border-line bg-page px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent'
@@ -45,7 +45,6 @@ export default function Contact() {
   const [values, setValues] = useState({})
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
-  const [activeOffice, setActiveOffice] = useState(offices[0])
 
   const set = (name, value) => {
     setValues((current) => ({ ...current, [name]: value }))
@@ -165,29 +164,11 @@ export default function Contact() {
           <h2 className="title-md">Find us</h2>
 
           <Stagger className="mt-6 space-y-4">
-            {offices.map((office) => {
-              const active = activeOffice.id === office.id
-              return (
+            {offices.map((office) => (
                 <Stagger.Item key={office.id}>
-                  <button
-                    type="button"
-                    onClick={() => setActiveOffice(office)}
-                    aria-pressed={active}
-                    className={`group w-full rounded-2xl border p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-card ${
-                      active
-                        ? 'border-accent bg-page shadow-card'
-                        : 'border-line bg-subtle hover:border-transparent hover:bg-page'
-                    }`}
-                  >
+                  <article className="w-full rounded-2xl border border-line bg-subtle p-6 text-left">
                     <div className="flex items-center gap-3">
-                      <span
-                        aria-hidden="true"
-                        className={`flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 group-hover:scale-110 ${
-                          active
-                            ? 'bg-accent text-white'
-                            : 'bg-accent-soft text-accent group-hover:bg-accent group-hover:text-white'
-                        }`}
-                      >
+                      <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white">
                         <MapPinIcon className="h-5 w-5" />
                       </span>
                       <p className="text-left text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">
@@ -201,18 +182,13 @@ export default function Contact() {
                         </span>
                       ))}
                     </p>
-                    <span
-                      className={`mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold transition-colors ${
-                        active ? 'text-accent' : 'text-muted group-hover:text-accent'
-                      }`}
-                    >
-                      {active ? 'Showing on map' : 'Show on map'}
-                      <ArrowRightIcon className="h-3 w-3" />
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent">
+                      Highlighted on map
+                      <MapPinIcon className="h-3 w-3" />
                     </span>
-                  </button>
+                  </article>
                 </Stagger.Item>
-              )
-            })}
+            ))}
 
             <Stagger.Item>
               <div className="rounded-2xl border border-line bg-subtle p-6">
@@ -254,53 +230,42 @@ export default function Contact() {
 
       {/* full-bleed map, below the form */}
       <section aria-label="Our locations" className="border-t border-line bg-subtle">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-4 px-4 pb-6 pt-12 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-4 px-4 pb-8 pt-12 sm:px-6">
           <div>
             <p className="eyebrow">Find us</p>
-            <h2 className="display-2 mt-3">{activeOffice.label}</h2>
-            <p className="mt-2 text-[15.5px] text-muted">{activeOffice.lines.join(' ')}</p>
+            <h2 className="display-2 mt-3">Registered office &amp; factory</h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {offices.map((office) => (
-              <button
-                key={office.id}
-                type="button"
-                onClick={() => setActiveOffice(office)}
-                aria-pressed={activeOffice.id === office.id}
-                className={`rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-200 ${
-                  activeOffice.id === office.id
-                    ? 'bg-accent text-white'
-                    : 'bg-page text-body hover:bg-accent-soft hover:text-accent'
-                }`}
-              >
-                {office.label}
-              </button>
-            ))}
-
-            <a
-              href={directionsUrl(activeOffice.query)}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="btn-outline !px-5 !py-2 !text-[13px]"
-            >
-              Get directions
-              <ArrowRightIcon />
-            </a>
-          </div>
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="btn-outline !px-5 !py-2 !text-[13px]"
+          >
+            Directions between locations
+            <ArrowRightIcon />
+          </a>
         </div>
 
-        {/* keyed so switching offices remounts the frame and cross-fades */}
-        <div className="relative h-[420px] w-full overflow-hidden lg:h-[520px]">
-          <iframe
-            key={activeOffice.id}
-            title={`Map — ${activeOffice.label}, SSEB`}
-            src={embedUrl(activeOffice.query)}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-            className="h-full w-full border-0 [animation:heroRise_600ms_cubic-bezier(0.22,1,0.36,1)_both]"
-          />
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 pb-12 sm:px-6 lg:grid-cols-2">
+          {offices.map((office) => (
+            <article key={office.id} className="overflow-hidden rounded-2xl border border-line bg-page shadow-card">
+              <div className="p-5">
+                <h3 className="text-lg font-bold text-ink">{office.label}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{office.lines.join(' ')}</p>
+              </div>
+              <div className="relative h-[360px] w-full overflow-hidden lg:h-[420px]">
+                <iframe
+                  title={`Map — SSEB ${office.label}`}
+                  src={office.mapUrl}
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              </div>
+            </article>
+          ))}
         </div>
       </section>
     </>

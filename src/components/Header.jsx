@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Navigation from './Navigation'
+import AnniversaryBadge from './AnniversaryBadge'
 import { contact } from '../data/site'
 import { CloseIcon, MailIcon, MenuIcon, PhoneIcon } from './Icons'
 
@@ -137,7 +138,7 @@ export default function Header() {
           className="relative border-b border-line bg-surface shadow-[0_1px_3px_rgb(var(--c-shadow)/0.08)]"
         >
           <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 sm:px-6">
-            <Link to="/" className="block shrink-0 py-3.5" aria-label="SSEB — home">
+            <Link to="/" className="flex shrink-0 items-center gap-3 py-3.5" aria-label="SSEB — home">
               {/* The mark is red on a light ground, so in dark mode it gets a
                   deliberate white plate rather than an accidental halo. */}
               {/* scaled rather than resized, so the row's layout height — and
@@ -150,6 +151,11 @@ export default function Header() {
                 className={`h-11 w-auto origin-left rounded transition-transform duration-300 ease-out dark:bg-white dark:px-2 dark:py-1 sm:h-12 ${
                   scrolled ? 'scale-90' : 'scale-100'
                 }`}
+              />
+              <span aria-hidden="true" className="h-9 border-l border-line sm:h-10" />
+              <AnniversaryBadge
+                compact
+                className={scrolled ? 'scale-90' : 'scale-100'}
               />
             </Link>
 

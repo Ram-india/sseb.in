@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { FaLinkedin } from 'react-icons/fa'
 import { navigation, contact } from '../data/site'
 import { MailIcon, MapPinIcon, PhoneIcon } from './Icons'
 
@@ -150,7 +151,7 @@ export default function Footer() {
             once: true,
             amount: 0.2,
           }}
-          className="mb-14 flex flex-col gap-8 border-b border-line pb-12 lg:flex-row lg:items-end lg:justify-between"
+          className="mb-14 flex flex-col gap-8 border-b border-line pb-12 lg:flex-row lg:items-start lg:justify-between"
         >
           <div className="max-w-2xl">
 
@@ -178,52 +179,67 @@ export default function Footer() {
 
           </div>
 
-          {/* Animated CTA */}
-          <motion.div
-            whileHover={{
-              scale: 1.04,
-            }}
-            whileTap={{
-              scale: 0.97,
-            }}
-          >
-            <Link
-              to="/contact"
-              className="group relative inline-flex overflow-hidden rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-surface"
+          <div className="flex flex-col items-start gap-3 lg:mt-8">
+            <motion.div
+              whileHover={{ y: -2, scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
             >
-              {/* Shine */}
-              <motion.span
-                className="absolute inset-y-0 -left-10 w-8 skew-x-[-20deg] bg-white/20"
-                animate={{
-                  left: ['-40px', '140%'],
-                }}
-                transition={{
-                  duration: 2.8,
-                  repeat: Infinity,
-                  repeatDelay: 2,
-                  ease: 'easeInOut',
-                }}
-              />
-
-              <span className="relative z-10">
-                Start a Conversation
-              </span>
-
-              <motion.span
-                className="relative z-10 ml-3"
-                animate={{
-                  x: [0, 4, 0],
-                }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
+              <Link
+                to="/corporate-profile"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white shadow-card transition-colors hover:bg-accent/90"
               >
-                →
-              </motion.span>
-            </Link>
-          </motion.div>
+                Digital Corporate Profile
+                <span aria-hidden="true">→</span>
+              </Link>
+            </motion.div>
+
+            {/* Animated CTA */}
+            <motion.div
+              whileHover={{
+                scale: 1.04,
+              }}
+              whileTap={{
+                scale: 0.97,
+              }}
+            >
+              <Link
+                to="/contact"
+                className="group relative inline-flex overflow-hidden rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-surface"
+              >
+                {/* Shine */}
+                <motion.span
+                  className="absolute inset-y-0 -left-10 w-8 skew-x-[-20deg] bg-white/20"
+                  animate={{
+                    left: ['-40px', '140%'],
+                  }}
+                  transition={{
+                    duration: 2.8,
+                    repeat: Infinity,
+                    repeatDelay: 2,
+                    ease: 'easeInOut',
+                  }}
+                />
+
+                <span className="relative z-10">
+                  Start a Conversation
+                </span>
+
+                <motion.span
+                  className="relative z-10 ml-3"
+                  animate={{
+                    x: [0, 4, 0],
+                  }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                >
+                  →
+                </motion.span>
+              </Link>
+            </motion.div>
+          </div>
         </motion.div>
 
         {/* =======================================================
@@ -275,6 +291,19 @@ export default function Footer() {
               9001:2008 certified company, established in 1981 under the
               Companies Act, 1956.
             </motion.p>
+
+            <motion.a
+              href="https://www.linkedin.com/company/sseb-india/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow SSEB on LinkedIn (opens in a new tab)"
+              whileHover={{ y: -3, scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-muted transition-colors hover:border-[#0a66c2] hover:text-[#0a66c2]"
+            >
+              <FaLinkedin aria-hidden="true" className="h-5 w-5" />
+              <span>Follow SSEB on LinkedIn</span>
+            </motion.a>
 
             {/* Contact */}
             <motion.div

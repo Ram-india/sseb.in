@@ -178,6 +178,97 @@ html[data-underline='on'] p a {
 }
 
 @layer components {
+  .sseb-project-marker {
+    border: 0;
+    background: transparent;
+  }
+
+  .sseb-project-marker__pin {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 2px solid #fff;
+    border-radius: 50% 50% 50% 0;
+    box-shadow: 0 3px 12px rgb(12 27 42 / 0.38);
+    transform: rotate(-45deg);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .sseb-project-marker__pin > span {
+    width: 9px;
+    height: 9px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+  }
+
+  .sseb-project-marker__pin--hydro {
+    background: #0284c7;
+  }
+
+  .sseb-project-marker__pin--solar {
+    background: #d97706;
+  }
+
+  .sseb-project-marker__pin--civil {
+    background: #059669;
+  }
+
+  .sseb-project-marker__pin--mechanical {
+    background: #7c3aed;
+  }
+
+  .sseb-project-marker__pin--electrical {
+    background: #e11d48;
+  }
+
+  .sseb-project-marker__pin.is-selected {
+    box-shadow: 0 0 0 5px rgb(140 7 4 / 0.2), 0 5px 16px rgb(12 27 42 / 0.45);
+    transform: rotate(-45deg) scale(1.18);
+  }
+
+  .sseb-project-cluster {
+    border: 0;
+    background: transparent;
+  }
+
+  .sseb-project-cluster span {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #0c1b2a;
+    box-shadow: 0 2px 12px rgb(12 27 42 / 0.35);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .sseb-map-popup {
+    display: grid;
+    gap: 5px;
+    max-width: 240px;
+    color: #0c1b2a;
+  }
+
+  .sseb-map-popup strong {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .sseb-map-popup span {
+    color: #526174;
+    font-size: 12px;
+  }
+
+  .sseb-map-popup small {
+    color: #8c0704;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
   /* Full-screen hero: fills the viewport below the fixed header. */
   /* The closing band is a single flat navy on its own; this lifts one corner
      with the primary and the opposite with the secondary, so it reads as lit
@@ -202,6 +293,59 @@ html[data-underline='on'] p a {
   .on-dark {
     --c-accent: 239 106 98;
     --c-secondary: 61 199 212;
+  }
+
+  .anniversary-mark {
+    perspective: 500px;
+  }
+
+  .anniversary-mark img {
+    transform-origin: center;
+  }
+
+  .anniversary-mark:is(:hover, :focus-within) img {
+    transform: scale(1.12) rotateY(-8deg) rotateZ(-3deg);
+    filter: drop-shadow(0 5px 8px rgb(226 175 56 / 0.45));
+  }
+
+  .anniversary-mark__shine {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .anniversary-mark__shine::after {
+    position: absolute;
+    top: -25%;
+    bottom: -25%;
+    left: -55%;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.62), transparent);
+    content: '';
+    opacity: 0;
+    transform: skewX(-20deg);
+  }
+
+  .anniversary-mark:is(:hover, :focus-within) .anniversary-mark__shine::after {
+    animation: anniversaryShine 750ms ease-out;
+  }
+
+  @keyframes anniversaryShine {
+    from {
+      left: -55%;
+      opacity: 0;
+    }
+
+    20% {
+      opacity: 1;
+    }
+
+    to {
+      left: 120%;
+      opacity: 0;
+    }
   }
 
   /*  Interior page hero
