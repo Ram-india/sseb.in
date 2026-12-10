@@ -504,9 +504,13 @@ export default function Footer() {
 
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
 
-          <p className="text-center text-xs text-muted md:text-left">
-            © {year} SSEB. All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs text-muted md:justify-start md:text-left">
+            <p>© {year} SSEB. All rights reserved.</p>
+            <span aria-hidden="true" className="hidden h-3 w-px bg-line sm:block" />
+            <p href="#" className="transition-colors hover:text-ink">
+              Developed by <a href="#" className="transition-colors hover:text-ink text-red-900">RAM</a>
+            </p>
+          </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted">
 

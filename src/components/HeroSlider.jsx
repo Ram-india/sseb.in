@@ -23,9 +23,8 @@ export default function HeroSlider() {
   const captionRef = useRef(null)
   const sectionRef = useRef(null)
 
-  // Slides whose <img> is mounted: the current one, its neighbours, and
-  // anything already shown. Keeps the first paint down to a single image.
-  const [mounted, setMounted] = useState(() => new Set([0, 1, COUNT - 1]))
+  // Mount only the active image; preload the next slide shortly before autoplay.
+  const [mounted, setMounted] = useState(() => new Set([0]))
   const touchStartX = useRef(null)
 
   const goTo = useCallback((next) => {
@@ -37,9 +36,8 @@ export default function HeroSlider() {
 
   useEffect(() => {
     setMounted((current) => {
-      const neighbours = [index, (index + 1) % COUNT, (index - 1 + COUNT) % COUNT]
-      if (neighbours.every((slide) => current.has(slide))) return current
-      return new Set([...current, ...neighbours])
+      if (current.has(index)) return current
+      return new Set([...current, index])
     })
   }, [index])
 
@@ -84,6 +82,19 @@ export default function HeroSlider() {
   }, [])
 
   const playing = !userPaused && !hovering && !keyboardFocus && tabVisible && !reducedMotion
+
+  useEffect(() => {
+    if (!playing) return undefined
+
+    const nextIndex = (index + 1) % COUNT
+    const timer = setTimeout(() => {
+      setMounted((current) =>
+        current.has(nextIndex) ? current : new Set([...current, nextIndex]),
+      )
+    }, INTERVAL - 1500)
+
+    return () => clearTimeout(timer)
+  }, [index, playing])
 
   useEffect(() => {
     if (!playing) return undefined
@@ -172,7 +183,8 @@ export default function HeroSlider() {
               <img
                 src={slide.image}
                 alt={slide.alt}
-                loading={slideIndex === 0 ? 'eager' : 'lazy'}
+                loading={slideIndex === index ? 'eager' : 'lazy'}
+                fetchPriority={slideIndex === index ? 'high' : 'auto'}
                 decoding="async"
                 className={`h-full w-full object-cover object-center will-change-transform ${
                   isActive && !reducedMotion ? 'animate-heroZoom' : ''

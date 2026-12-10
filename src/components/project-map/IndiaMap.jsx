@@ -130,7 +130,7 @@ export default function IndiaMap({
   onTileError,
 }) {
   return (
-    <div className="relative h-[480px] min-w-0 overflow-hidden rounded-2xl border border-line bg-subtle sm:h-[600px] xl:h-[680px]">
+    <div className="relative z-0 isolate h-[480px] min-w-0 overflow-hidden rounded-2xl border border-line bg-subtle sm:h-[600px] xl:h-[680px]">
       {tileError && (
         <p role="status" className="absolute left-3 right-3 top-3 z-[1000] rounded-lg bg-white/95 p-3 text-sm text-ink shadow-card">
           Map tiles could not be loaded.
